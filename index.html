@@ -641,7 +641,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
 .pres-pop.show .pres-card{transform:none}
 .pres-media{flex:0 0 40%;background:var(--green-dk);position:relative}
 .pres-media img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-#tnPop .pres-media img{object-position:22% 60%}
+#tnPop .pres-media img{object-position:56% 30%}
 .pres-list{list-style:disc;margin:0 0 .85rem 1.15rem;padding:0;font-size:.9rem;color:var(--g700)}
 .pres-list li{margin-bottom:.35rem}
 .pres-list li:last-child{margin-bottom:0}
@@ -707,6 +707,43 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
 <div class="ann ann-award">
   🏆 Alumni Award nominations are open &mdash; honor a Hornet who's made their mark.
   <a href="#awards">Nominate an Alum &rarr;</a>
+</div>
+
+<!-- VERMONT STATE TRUE NORTH GOALS POPUP (2026-12, per Steve/Alex). Intro paragraphs are Meaghan Meachem '03's copy
+     (VTSU, 12-07; one typo fixed), then our 5-of-10 goal summary, linking to the full plan.
+     Photo: President Kollmann's official headshot, hotlinked from vermontstate.edu (falls back to our pond photo). Shown once per device - see the sequence controller. -->
+<div class="pres-pop" id="tnPop" role="dialog" aria-modal="true" aria-labelledby="tnPopTitle" aria-describedby="tnPopDesc">
+  <div class="pres-card">
+    <button class="pres-x" type="button" data-pop-close aria-label="Dismiss announcement">&times;</button>
+    <div class="pres-media">
+      <img src="https://vermontstate.edu/wp-content/uploads/2026/06/Dr.-Kollmann-Headshot-768x1024.jpg"
+           srcset="https://vermontstate.edu/wp-content/uploads/2026/06/Dr.-Kollmann-Headshot-768x1024.jpg 768w, https://vermontstate.edu/wp-content/uploads/2026/06/Dr.-Kollmann-Headshot-1200x1600.jpg 1200w"
+           sizes="(max-width:680px) 100vw, 344px"
+           alt="Vermont State University President Dr. Sherry Kollmann"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.src='photos/homecoming-2026/hc26-02-campus-pond-dusk.jpg'">
+    </div>
+    <div class="pres-content">
+      <span class="pres-eyebrow">&#129517; University Priorities</span>
+      <h2 class="pres-title" id="tnPopTitle">Vermont State&rsquo;s True North Goals</h2>
+      <p class="pres-date">The university&rsquo;s strategic plan</p>
+      <div class="pres-scroll" id="tnPopDesc">
+        <p>This fall, President Kollmann presented the &ldquo;True North Goals&rdquo; as a part of the University&rsquo;s strategic plan.</p>
+        <p>These 10 goals reflect collaboration and alignment across academic and administrative departments, and are representative of the dedication to continuous improvement for our students and community. These goals are ones the University hopes to achieve by the end of the current fiscal year.</p>
+        <p>Five that matter most to alumni:</p>
+        <ul class="pres-list">
+          <li><strong>Growing enrollment:</strong> 2,500 new students, more online learners, and new scholarships for students from neighboring states.</li>
+          <li><strong>Student life:</strong> stronger campus community hubs and more students living on campus.</li>
+          <li><strong>Career-ready learning:</strong> more internships, apprenticeships, and digital credentials.</li>
+          <li><strong>Alumni &amp; community ties:</strong> expanded outreach to alumni, donors, and employers, and a 3% rise in donor participation.</li>
+          <li><strong>Vibrant campuses:</strong> an action plan with goals for each campus, Lyndon included.</li>
+        </ul>
+      </div>
+      <div class="pres-actions">
+        <a class="btn btn-gold btn-wide" href="https://vermontstate.edu/about/governance-compliance/strategic-plan/" target="_blank" rel="noopener" data-pop-close>&#129517; Read all 10 goals &rarr;</a>
+        <button class="btn btn-og" type="button" data-pop-close>Dismiss</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ALDRICH HOUSE / MVS POPUP (restored 2026-10 after Homecoming; first shipped 84b4b2b) -->
@@ -1573,10 +1610,10 @@ if('IntersectionObserver' in window){
 // one per visit, then nothing. Bump a key to re-show. Each entry skips the hashes in `skip`: old printed QR codes
 // land on /#homecoming (those visitors came for the recap).
 (function(){
-  // ALL POPUPS OFF (2026-12-07, per Alex) until the team approves. The True North version waits on the
-  // `stage` branch; Aldrich's markup stays below, so re-enable it by adding back:
-  //   {id:'mvsPop', key:'lac_mvs_aldrich_2026_fall', skip:['#homecoming']}
-  const SEQUENCE=[];
+  const SEQUENCE=[
+    {id:'tnPop',     key:'lac_vtsu_truenorth_2026',   skip:['#homecoming']},
+    {id:'mvsPop',    key:'lac_mvs_aldrich_2026_fall', skip:['#homecoming']}
+  ];
   const hash=location.hash.toLowerCase();
   function dismissed(key){try{return !!localStorage.getItem(key);}catch(e){return false;}}
   function eligible(c){
