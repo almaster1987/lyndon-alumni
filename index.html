@@ -641,7 +641,7 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
 .pres-pop.show .pres-card{transform:none}
 .pres-media{flex:0 0 40%;background:var(--green-dk);position:relative}
 .pres-media img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-#tnPop .pres-media img{object-position:22% 60%}
+#tnPop .pres-media img{object-position:56% 30%}
 .pres-list{list-style:disc;margin:0 0 .85rem 1.15rem;padding:0;font-size:.9rem;color:var(--g700)}
 .pres-list li{margin-bottom:.35rem}
 .pres-list li:last-child{margin-bottom:0}
@@ -710,13 +710,17 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
 </div>
 
 <!-- VERMONT STATE TRUE NORTH GOALS POPUP (2026-12, per Steve/Alex). Intro paragraphs are Meaghan Meachem '03's copy
-     (VTSU, 12-07; one typo fixed), then our 5-of-10 goal summary, linking to the full plan. Shown once per device - see the sequence controller. -->
+     (VTSU, 12-07; one typo fixed), then our 5-of-10 goal summary, linking to the full plan.
+     Photo: President Kollmann's official headshot, hotlinked from vermontstate.edu (falls back to our pond photo). Shown once per device - see the sequence controller. -->
 <div class="pres-pop" id="tnPop" role="dialog" aria-modal="true" aria-labelledby="tnPopTitle" aria-describedby="tnPopDesc">
   <div class="pres-card">
     <button class="pres-x" type="button" data-pop-close aria-label="Dismiss announcement">&times;</button>
     <div class="pres-media">
-      <img src="photos/homecoming-2026/hc26-02-campus-pond-dusk.jpg" alt="The Lyndon campus pond and fountain at dusk"
-           onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%230f3d22%22/%3E%3Ctext x=%22200%22 y=%22250%22 fill=%22%23c49a0f%22 font-family=%22Georgia,serif%22 font-size=%2242%22 font-weight=%22bold%22 text-anchor=%22middle%22%3EHornets%3C/text%3E%3C/svg%3E'">
+      <img src="https://vermontstate.edu/wp-content/uploads/2026/06/Dr.-Kollmann-Headshot-768x1024.jpg"
+           srcset="https://vermontstate.edu/wp-content/uploads/2026/06/Dr.-Kollmann-Headshot-768x1024.jpg 768w, https://vermontstate.edu/wp-content/uploads/2026/06/Dr.-Kollmann-Headshot-1200x1600.jpg 1200w"
+           sizes="(max-width:680px) 100vw, 344px"
+           alt="Vermont State University President Dr. Sherry Kollmann"
+           onerror="this.onerror=null;this.removeAttribute('srcset');this.src='photos/homecoming-2026/hc26-02-campus-pond-dusk.jpg'">
     </div>
     <div class="pres-content">
       <span class="pres-eyebrow">&#129517; University Priorities</span>
