@@ -641,7 +641,6 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
 .pres-pop.show .pres-card{transform:none}
 .pres-media{flex:0 0 40%;background:var(--green-dk);position:relative}
 .pres-media img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
-#thanksPop .pres-media img{object-position:55% 60%}
 #tnPop .pres-media img{object-position:22% 60%}
 .pres-list{list-style:disc;margin:0 0 .85rem 1.15rem;padding:0;font-size:.9rem;color:var(--g700)}
 .pres-list li{margin-bottom:.35rem}
@@ -688,9 +687,9 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
   .pres-content{overflow-y:auto}
   .pres-scroll{flex:0 0 auto;min-height:auto;overflow-y:visible;padding-right:0;margin-right:0}
   /* min-height:0 so the basis wins - a column flex item's auto min-height is the photo's own height */
-  #tnPop .pres-media,#thanksPop .pres-media,#mvsPop .pres-media{flex-basis:150px;min-height:0}
-  #tnPop .pres-content,#thanksPop .pres-content,#mvsPop .pres-content{padding-bottom:0}
-  #tnPop .pres-actions,#thanksPop .pres-actions,#mvsPop .pres-actions{position:sticky;bottom:0;background:var(--white);margin-top:.9rem;padding:.9rem 0 1.1rem;box-shadow:0 -10px 14px -6px rgba(255,255,255,.95)}
+  #tnPop .pres-media,#mvsPop .pres-media{flex-basis:150px;min-height:0}
+  #tnPop .pres-content,#mvsPop .pres-content{padding-bottom:0}
+  #tnPop .pres-actions,#mvsPop .pres-actions{position:sticky;bottom:0;background:var(--white);margin-top:.9rem;padding:.9rem 0 1.1rem;box-shadow:0 -10px 14px -6px rgba(255,255,255,.95)}
 }
 @media(prefers-reduced-motion:reduce){
   .pres-pop,.pres-card{transition:none}
@@ -735,30 +734,6 @@ footer{background:var(--green-dk);color:rgba(255,255,255,.72);padding:4rem 0 2re
       </div>
       <div class="pres-actions">
         <a class="btn btn-gold btn-wide" href="https://vermontstate.edu/about/governance-compliance/strategic-plan/" target="_blank" rel="noopener" data-pop-close>&#129517; Read all 10 goals &rarr;</a>
-        <button class="btn btn-og" type="button" data-pop-close>Dismiss</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- THANK-YOU-FOR-COMING-HOME POPUP (Homecoming 2026 recap). Shown before the Aldrich popup - see the sequence controller. -->
-<div class="pres-pop" id="thanksPop" role="dialog" aria-modal="true" aria-labelledby="thanksPopTitle" aria-describedby="thanksPopDesc">
-  <div class="pres-card">
-    <button class="pres-x" type="button" data-pop-close aria-label="Dismiss announcement">&times;</button>
-    <div class="pres-media">
-      <img src="photos/homecoming-2026/hc26-05-reception-crowd.jpg" alt="A full room of alumni at the Homecoming 2026 Welcome Reception"
-           onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22500%22%3E%3Crect width=%22400%22 height=%22500%22 fill=%22%230f3d22%22/%3E%3Ctext x=%22200%22 y=%22250%22 fill=%22%23c49a0f%22 font-family=%22Georgia,serif%22 font-size=%2242%22 font-weight=%22bold%22 text-anchor=%22middle%22%3EHornets%3C/text%3E%3C/svg%3E'">
-    </div>
-    <div class="pres-content">
-      <span class="pres-eyebrow">&#127810; Homecoming 2026</span>
-      <h2 class="pres-title" id="thanksPopTitle">Thank You for Coming Home</h2>
-      <p class="pres-date">September 25&ndash;27, 2026 &bull; Lyndonville, Vermont</p>
-      <div class="pres-scroll" id="thanksPopDesc">
-        <p>The first Homecoming put together by alumni, for alumni, brought generations of Hornets back to campus &mdash; <strong>72 golfers</strong>, our largest field in years; <strong>70+ at Saturday&rsquo;s reunion</strong>, including three alumni from the Class of 1956; and a full house of <strong>115</strong> at the Hall of Fame &amp; Alumni Awards Banquet.</p>
-        <p>Thank you to everyone who came home. Relive the weekend in photos.</p>
-      </div>
-      <div class="pres-actions">
-        <a class="btn btn-gold" href="#homecoming" data-pop-close>&#128248; See the photos &amp; highlights</a>
         <button class="btn btn-og" type="button" data-pop-close>Dismiss</button>
       </div>
     </div>
@@ -1625,13 +1600,12 @@ if('IntersectionObserver' in window){
 // Announcement popups - at most one per page load, chosen once at load (dismissing never chain-opens another).
 // An `always` entry opens on EVERY load until its `until` time and remembers nothing when dismissed
 // (Giving Tuesday 2026 used this; reuse it for a time-boxed every-visit popup).
-// Otherwise we open the FIRST entry whose localStorage key is unset: True North goals, then thank-you, then
-// Aldrich, one per visit, then nothing. Bump a key to re-show. Each entry skips the hashes in `skip`: old printed QR codes
+// Otherwise we open the FIRST entry whose localStorage key is unset: True North goals, then Aldrich,
+// one per visit, then nothing. Bump a key to re-show. Each entry skips the hashes in `skip`: old printed QR codes
 // land on /#homecoming (those visitors came for the recap).
 (function(){
   const SEQUENCE=[
     {id:'tnPop',     key:'lac_vtsu_truenorth_2026',   skip:['#homecoming']},
-    {id:'thanksPop', key:'lac_hc26_thanks',           skip:['#homecoming']},
     {id:'mvsPop',    key:'lac_mvs_aldrich_2026_fall', skip:['#homecoming']}
   ];
   const hash=location.hash.toLowerCase();
