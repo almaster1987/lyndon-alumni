@@ -13,7 +13,12 @@ echo.
 git status --short
 echo.
 
-git add -A
+REM Only files git already tracks are included (changes and deletions).
+REM New files are never added automatically: this repo is public and its
+REM root is the live website. Add a new file by name first: git add <file>
+git add -u
+echo Note: new files are not included. To publish a new file, run: git add ^<file^>
+echo.
 
 REM If nothing is staged, there's nothing to push
 git diff --cached --quiet
